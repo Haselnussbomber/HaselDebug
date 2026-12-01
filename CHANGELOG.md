@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.76.1] (2026-12-01)
+
+Update for Patch 7.58 HotFix 1.
+
+- **Updated:** Improved ImGui TreeNode id uniqueness in ATK node renderer. (Thanks @MidoriKami)
+- **Updated:** ClientStructs now at [d3c47967](https://github.com/aers/FFXIVClientStructs/tree/d3c47967) ([compare](https://github.com/aers/FFXIVClientStructs/compare/80cb4a7b..d3c47967)).
+
 ## [1.76.0] (2026-11-17)
 
 - **Added:** Execute Command Log tab to inspect parameters from ExecuteCommand calls.
@@ -1169,7 +1176,8 @@ Updated CS for 7.05hf1
 
 First release! 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.0...main
+[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...main
+[1.76.1]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.0...v1.76.1
 [1.76.0]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.4...v1.76.0
 [1.75.4]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.3...v1.75.4
 [1.75.3]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.2...v1.75.3
