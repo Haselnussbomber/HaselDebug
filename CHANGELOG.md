@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Updated:** ClientStructs now at [39bfdd44](https://github.com/aers/FFXIVClientStructs/tree/39bfdd44) ([compare](https://github.com/aers/FFXIVClientStructs/compare/d3c47967..39bfdd44)).
+
 ## [1.76.1] (2026-12-01)
 
 Update for Patch 7.58 HotFix 1.
