@@ -339,6 +339,22 @@ public unsafe partial class DebugRenderer
             return;
         }
 
+        // AgentGrandCompanySupply.ItemArray
+        if (parentType == typeof(AgentGrandCompanySupply) && fieldType == typeof(GrandCompanyItem*) && fieldInfo.Name == nameof(AgentGrandCompanySupply.ItemArray))
+        {
+            DrawFieldName(fieldInfo);
+            DrawArray(((AgentGrandCompanySupply*)address)->ItemArraySpan, fieldNodeOptions);
+            return;
+        }
+
+        // AgentGrandCompanySupply.OrderedItemArrayIndexes
+        if (parentType == typeof(AgentGrandCompanySupply) && fieldType == typeof(int*) && fieldInfo.Name == nameof(AgentGrandCompanySupply.OrderedItemArrayIndexes))
+        {
+            DrawFieldName(fieldInfo);
+            DrawArray(((AgentGrandCompanySupply*)address)->OrderedItemArrayIndexesSpan, fieldNodeOptions);
+            return;
+        }
+
         // ByteColor.RGBA
         if (parentType == typeof(ByteColor) && fieldType == typeof(uint) && fieldInfo.Name == nameof(ByteColor.RGBA))
         {
