@@ -299,7 +299,7 @@ public unsafe partial class AtkDebugRenderer
 
         var customNodeTypeName = _typeService.CustomNodeTypes?.GetValueOrDefault((nint)node)?.FullName;
 
-        nodeOptions = nodeOptions.WithAddress((nint)node->NodeId + customNodeTypeName?.GetHashCode() ?? 0);
+        nodeOptions = nodeOptions.WithAddress(HashCode.Combine(node->NodeId, customNodeTypeName));
 
         if (nodePath != null)
             ImGui.SetNextItemOpen(nodePath.Contains(node), ImGuiCond.Always);

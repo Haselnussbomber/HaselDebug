@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Fixed:** Some ATK nodes didn't properly expand when clicked on since v1.76.0.
 - **Updated:** ClientStructs now at [0db4247b](https://github.com/aers/FFXIVClientStructs/tree/0db4247b) ([compare](https://github.com/aers/FFXIVClientStructs/compare/d3c47967..0db4247b)).
 
 ## [1.76.1] (2026-12-01)
