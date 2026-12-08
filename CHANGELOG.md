@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.76.2] (2026-12-08)
 
 - **Added:** `ItemArray` and `OrderedItemArrayIndexes` in `AgentGrandCompanySupply` now draw as lists.
 - **Fixed:** Some ATK nodes didn't properly expand when clicked on since v1.76.0.
@@ -1182,7 +1182,8 @@ Updated CS for 7.05hf1
 
 First release! 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...main
+[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.2...main
+[1.76.2]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...v1.76.2
 [1.76.1]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.0...v1.76.1
 [1.76.0]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.4...v1.76.0
 [1.75.4]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.3...v1.75.4
