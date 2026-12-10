@@ -148,7 +148,7 @@ public unsafe partial class AddressInspectorTab : DebugTab
 
                 _logger.LogDebug("Found struct {name} vtbl at {add:X}", cl.Name, vtablePtr);
 
-                var csType = GetCSTypeByName(cl.Name);
+                var csType = GetCSTypeByName(cl.FullName);
 
                 _currentStructInfo = new OffsetInfo()
                 {
@@ -213,7 +213,7 @@ public unsafe partial class AddressInspectorTab : DebugTab
 
                     _logger.LogDebug("Found {name} vtbl at {add:X}", cl.Name, virtualTablePointer);
                     offsetInfo.ClassName = cl.Name;
-                    offsetInfo.Type = GetCSTypeByName(cl.Name)?.MakePointerType();
+                    offsetInfo.Type = GetCSTypeByName(cl.FullName)?.MakePointerType();
                     foundInDataYml = true;
                     break;
                 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Fixed:** The Address Inspector was not resolving types correctly.
+
 ## [1.76.2] (2026-12-08)
 
 - **Added:** `ItemArray` and `OrderedItemArrayIndexes` in `AgentGrandCompanySupply` now draw as lists.
