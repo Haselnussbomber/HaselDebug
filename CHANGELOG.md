@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.76.3] (2026-12-10)
 
 - **Fixed:** The Address Inspector was not resolving types correctly.
 
@@ -1186,7 +1186,8 @@ Updated CS for 7.05hf1
 
 First release! 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.2...main
+[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.3...main
+[1.76.3]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.2...v1.76.3
 [1.76.2]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...v1.76.2
 [1.76.1]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.0...v1.76.1
 [1.76.0]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.75.4...v1.76.0
