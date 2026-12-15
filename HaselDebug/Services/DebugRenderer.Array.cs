@@ -5,16 +5,19 @@ namespace HaselDebug.Services;
 public unsafe partial class DebugRenderer
 {
     public void DrawArray<T>(Span<T> span, NodeOptions nodeOptions) where T : unmanaged
+        => DrawArray((nint)span.GetPointer(0), span.Length, typeof(T), nodeOptions);
+
+    public void DrawArray(nint ptr, int length, Type type, NodeOptions nodeOptions)
     {
-        if (span.Length == 0)
+        if (length == 0)
         {
             ImGui.Text("No values"u8);
             return;
         }
 
-        nodeOptions = nodeOptions.WithAddress((nint)span.GetPointer(0));
+        nodeOptions = nodeOptions.WithAddress(ptr);
 
-        using var node = DrawTreeNode(nodeOptions.WithTitle($"{span.Length} value{(span.Length != 1 ? "s" : "")}") with { DrawSeStringTreeNode = false });
+        using var node = DrawTreeNode(nodeOptions.WithTitle($"{length} value{(length != 1 ? "s" : "")}") with { DrawSeStringTreeNode = false });
         if (!node) return;
 
         nodeOptions = nodeOptions.ConsumeTreeNodeOptions();
@@ -27,8 +30,8 @@ public unsafe partial class DebugRenderer
         ImGui.TableSetupScrollFreeze(2, 1);
         ImGui.TableHeadersRow();
 
-        var type = typeof(T);
-        for (var i = 0; i < span.Length; i++)
+        var size = type.SizeOf();
+        for (var i = 0; i < length; i++)
         {
             ImGui.TableNextRow();
 
@@ -36,8 +39,9 @@ public unsafe partial class DebugRenderer
             ImGui.Text(i.ToString());
 
             ImGui.TableNextColumn(); // Value
-            var ptr = span.GetPointer(i);
+
             DrawPointerType(ptr, type, nodeOptions);
+            ptr += size;
         }
     }
 }

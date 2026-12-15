@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Graphics;
-using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Client.System.Resource.Handle;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -193,30 +192,6 @@ public unsafe partial class DebugRenderer
             return;
         }
 
-        // AtkUldManager.Assets
-        if (Inherits<AtkUldManager>(parentType) && fieldType == typeof(AtkUldAsset*) && fieldInfo.Name == nameof(AtkUldManager.Assets))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkUldAsset>(*(nint**)fieldAddress, ((AtkUldManager*)address)->AssetCount), fieldNodeOptions);
-            return;
-        }
-
-        // AtkUldManager.PartsList
-        if (Inherits<AtkUldManager>(parentType) && fieldType == typeof(AtkUldPartsList*) && fieldInfo.Name == nameof(AtkUldManager.PartsList))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkUldPartsList>(*(nint**)fieldAddress, ((AtkUldManager*)address)->PartsListCount), fieldNodeOptions);
-            return;
-        }
-
-        // AtkUldManager.NodeList
-        if (Inherits<AtkUldManager>(parentType) && fieldType == typeof(AtkResNode**) && fieldInfo.Name == nameof(AtkUldManager.NodeList))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<Pointer<AtkResNode>>(*(nint**)fieldAddress, ((AtkUldManager*)address)->NodeListCount), fieldNodeOptions);
-            return;
-        }
-
         // AtkUldManager.Objects
         if (Inherits<AtkUldManager>(parentType) && fieldType == typeof(AtkUldObjectInfo*) && fieldInfo.Name == nameof(AtkUldManager.Objects))
         {
@@ -259,59 +234,11 @@ public unsafe partial class DebugRenderer
             return;
         }
 
-        // AtkTimelineManager.Timelines
-        if (parentType == typeof(AtkTimelineManager) && fieldType == typeof(AtkTimeline*) && fieldInfo.Name == nameof(AtkTimelineManager.Timelines))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkTimeline>(*(nint**)fieldAddress, ((AtkTimelineManager*)address)->TimelineCount), fieldNodeOptions);
-            return;
-        }
-
-        // AtkTimelineManager.Animations
-        if (parentType == typeof(AtkTimelineManager) && fieldType == typeof(AtkTimelineAnimation*) && fieldInfo.Name == nameof(AtkTimelineManager.Animations))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkTimelineAnimation>(*(nint**)fieldAddress, (int)((AtkTimelineManager*)address)->AnimationCount), fieldNodeOptions);
-            return;
-        }
-
-        // AtkTimelineManager.LabelSets
-        if (parentType == typeof(AtkTimelineManager) && fieldType == typeof(AtkTimelineLabelSet*) && fieldInfo.Name == nameof(AtkTimelineManager.LabelSets))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkTimelineLabelSet>(*(nint**)fieldAddress, (int)((AtkTimelineManager*)address)->LabelSetCount), fieldNodeOptions);
-            return;
-        }
-
-        // AtkTimelineManager.KeyFrames
-        if (parentType == typeof(AtkTimelineManager) && fieldType == typeof(AtkTimelineKeyFrame*) && fieldInfo.Name == nameof(AtkTimelineManager.KeyFrames))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(new Span<AtkTimelineKeyFrame>(*(nint**)fieldAddress, (int)((AtkTimelineManager*)address)->KeyFrameCount), fieldNodeOptions);
-            return;
-        }
-
         // ExcelSheet.ColumnDefinitions
         if (parentType == typeof(ExcelSheet) && fieldType == typeof(ExcelSheet.ColumnInfo*) && fieldInfo.Name == nameof(ExcelSheet.ColumnDefinitions))
         {
             DrawFieldName(fieldInfo);
             DrawArray(new Span<ExcelSheet.ColumnInfo>(*(nint**)fieldAddress, ((ExcelSheet*)address)->ColumnCount), fieldNodeOptions);
-            return;
-        }
-
-        // AgentShop.ItemReceive
-        if (parentType == typeof(AgentShop) && fieldType == typeof(AgentShop.ShopItem*) && fieldInfo.Name == nameof(AgentShop.ItemReceive))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(((AgentShop*)address)->ItemReceiveSpan, fieldNodeOptions);
-            return;
-        }
-
-        // AgentShop.ItemCost
-        if (parentType == typeof(AgentShop) && fieldType == typeof(AgentShop.ShopItem*) && fieldInfo.Name == nameof(AgentShop.ItemCost))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(((AgentShop*)address)->ItemCostSpan, fieldNodeOptions);
             return;
         }
 
@@ -328,14 +255,6 @@ public unsafe partial class DebugRenderer
         {
             DrawFieldName(fieldInfo);
             DrawArray(new Span<AddonListIcon.ItemData>(((AddonListIcon*)address)->ListData, ((AddonListIcon*)address)->TotalItemCount), fieldNodeOptions);
-            return;
-        }
-
-        // GameWindow.Arguments
-        if (parentType == typeof(GameWindow) && fieldType == typeof(CStringPointer*) && fieldInfo.Name == nameof(GameWindow.Arguments))
-        {
-            DrawFieldName(fieldInfo);
-            DrawArray(((GameWindow*)address)->ArgumentsSpan, fieldNodeOptions);
             return;
         }
 
@@ -479,11 +398,16 @@ public unsafe partial class DebugRenderer
             DrawPointerType(fieldAddress, fieldType, fieldNodeOptions with
             {
                 Title = guidString,
-                DrawContextMenu = (nodeOptions, builder) =>
-                {
-                    builder.AddCopyValueString(guidString);
-                }
+                DrawContextMenu = (_, builder) => builder.AddCopyValueString(guidString)
             });
+            return;
+        }
+
+        // dynamic arrays
+        if (TryGetDynamicArrayInfo(address, parentType, fieldType, fieldInfo, out var length))
+        {
+            DrawFieldName(fieldInfo);
+            DrawArray(*(nint*)fieldAddress, length, fieldType.GetElementType()!, fieldNodeOptions);
             return;
         }
 
@@ -496,6 +420,43 @@ public unsafe partial class DebugRenderer
         {
             DrawAtkTexture(fieldAddress, fieldNodeOptions);
         }
+    }
+
+    private bool TryGetDynamicArrayInfo(nint address, Type parentType, Type fieldType, FieldInfo fieldInfo, out int length)
+    {
+        length = 0;
+
+        if (!fieldType.IsPointer)
+            return false;
+
+        var countFieldName = fieldInfo.Name + "Count";
+
+        var countFieldInfo = parentType.GetField(countFieldName, BindingFlags.Public | BindingFlags.Instance);
+
+        if (countFieldInfo == null && fieldInfo.Name.EndsWith('s'))
+        {
+            countFieldName = fieldInfo.Name[..^1] + "Count";
+            countFieldInfo = parentType.GetField(countFieldName, BindingFlags.Public | BindingFlags.Instance);
+        }
+
+        if (countFieldInfo == null)
+            return false;
+
+        var countOffset = Marshal.OffsetOf(parentType, countFieldName);
+
+        if (countFieldInfo.FieldType == typeof(int) || countFieldInfo.FieldType == typeof(uint))
+        {
+            length = *(int*)(address + countOffset);
+            return true;
+        }
+
+        if (countFieldInfo.FieldType == typeof(short) || countFieldInfo.FieldType == typeof(ushort))
+        {
+            length = *(short*)(address + countOffset);
+            return true;
+        }
+
+        return false;
     }
 
     private void DrawFieldName(FieldInfo fieldInfo, string? fieldNameOverride = null)
