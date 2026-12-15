@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - **Updated:** An attempt for better dynamic array support. Tries to draw a pointer as array when there is a field `fieldName + "Count"` available.
+- **Updated:** All ulong fields ending with ContentId now have the name resolved.
 
 ## [1.76.3] (2026-12-10)
 

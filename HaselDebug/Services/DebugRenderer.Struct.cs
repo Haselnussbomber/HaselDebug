@@ -314,8 +314,8 @@ public unsafe partial class DebugRenderer
             return;
         }
 
-        // InventoryItem.CrafterContentId
-        if (Inherits<InventoryItem>(parentType) && fieldType == typeof(ulong) && fieldInfo.Name == nameof(InventoryItem.CrafterContentId))
+        // ContentId
+        if (fieldType == typeof(ulong) && fieldInfo.Name.EndsWith("ContentId"))
         {
             DrawFieldName(fieldInfo);
             DrawPointerNumber(fieldAddress, fieldType, fieldNodeOptions);
