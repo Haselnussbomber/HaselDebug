@@ -4,6 +4,7 @@
 
 - **Updated:** An attempt for better dynamic array support. Tries to draw a pointer as array when there is a field `fieldName + "Count"` available.
 - **Updated:** All ulong fields ending with ContentId now have the name resolved.
+- **Updated:** ClientStructs now at [efb5d9a4](https://github.com/aers/FFXIVClientStructs/tree/efb5d9a4) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..efb5d9a4)).
 
 ## [1.76.3] (2026-12-10)
 
