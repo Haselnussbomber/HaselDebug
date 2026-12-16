@@ -1,4 +1,5 @@
 using System.Drawing;
+using Dalamud.Game.ClientState.Keys;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Bounds = FFXIVClientStructs.FFXIV.Common.Math.Bounds;
@@ -10,7 +11,10 @@ namespace HaselDebug.Services;
 [RegisterSingleton, AutoConstruct]
 public unsafe partial class AtkNodePicker : IDisposable
 {
+    private readonly ILogger<AtkNodePicker> _logger;
     private readonly IDalamudPluginInterface _pluginInterface;
+    private readonly IFramework _framework;
+    private readonly IKeyState _keyState;
     private readonly NavigationService _navigationService;
 
     private HashSet<Pointer<AtkResNode>> _lastHoveredNodePtrs = [];
@@ -22,15 +26,27 @@ public unsafe partial class AtkNodePicker : IDisposable
     [AutoPostConstruct]
     private void Initialize()
     {
-        _pluginInterface.UiBuilder.Draw += Draw;
+        _framework.Update += OnUpdate;
+        _pluginInterface.UiBuilder.Draw += OnDraw;
     }
 
     public void Dispose()
     {
-        _pluginInterface.UiBuilder.Draw -= Draw;
+        _framework.Update -= OnUpdate;
+        _pluginInterface.UiBuilder.Draw -= OnDraw;
     }
 
-    public void Draw()
+    private void OnUpdate(IFramework framework)
+    {
+        if (ShowPicker && _keyState[VirtualKey.ESCAPE])
+        {
+            ShowPicker = false;
+            _lastHoveredNodePtrs.Clear();
+            _keyState[VirtualKey.ESCAPE] = false;
+        }
+    }
+
+    public void OnDraw()
     {
         if (!ShowPicker)
             return;
@@ -95,7 +111,6 @@ public unsafe partial class AtkNodePicker : IDisposable
 
         if (nodeCount == 0)
         {
-            ShowPicker = false;
             _lastHoveredNodePtrs.Clear();
             return;
         }
