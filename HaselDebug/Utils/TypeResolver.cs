@@ -418,7 +418,7 @@ public static unsafe class TypeResolver
             {
                 case EventHandlerContent.Quest:
                     type = typeof(QuestEventHandler);
-                    additionalName = ServiceLocator.GetService<TextService>()?.GetQuestName(eventId.Id);
+                    additionalName = ServiceProvider.GetService<TextService>()?.GetQuestName(eventId.Id);
                     break;
 
                 case EventHandlerContent.Warp:

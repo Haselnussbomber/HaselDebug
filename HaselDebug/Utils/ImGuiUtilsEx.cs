@@ -108,7 +108,7 @@ public static unsafe class ImGuiUtilsEx
             return changed;
         }
 
-        if (!ServiceLocator.TryGetService<DebugRenderer>(out var debugRenderer))
+        if (!ServiceProvider.TryGetService<DebugRenderer>(out var debugRenderer))
             return changed;
 
         var tex = asset->AtkTexture.GetKernelTexture();
@@ -383,7 +383,7 @@ public static unsafe class ImGuiUtilsEx
 
         using (AlertBox(id, color, size))
         {
-            if (ServiceLocator.TryGetService<ITextureProvider>(out var textureProvider))
+            if (ServiceProvider.TryGetService<ITextureProvider>(out var textureProvider))
                 textureProvider.DrawIcon(icon, ImStyle.TextLineHeight);
             else
                 ImGui.Dummy(new Vector2(ImStyle.TextLineHeight));

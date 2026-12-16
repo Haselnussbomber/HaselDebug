@@ -65,7 +65,7 @@ public partial class TypeColumn : Column<GatheringItem>
             return true;
         }
 
-        var textService = ServiceLocator.GetService<TextService>();
+        var textService = ServiceProvider.GetService<TextService>();
 
         if (!all && ImGui.IsItemHovered())
             ImGui.SetTooltip(textService?.Translate("ImGuiTable.ColumnFlags.Filter.RightClickToClear") ?? "Right-click to clear filters.");

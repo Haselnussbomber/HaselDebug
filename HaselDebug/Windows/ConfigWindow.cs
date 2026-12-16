@@ -61,7 +61,7 @@ public partial class ConfigWindow : SimpleWindow
         {
             _pluginConfig.Save();
 
-            if (ServiceLocator.TryGetService<LuaLogger>(out var luaLogger))
+            if (ServiceProvider.TryGetService<LuaLogger>(out var luaLogger))
             {
                 if (_pluginConfig.EnableLuaLogger)
                     luaLogger.Enable();

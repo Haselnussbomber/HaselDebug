@@ -12,7 +12,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
         builder.Add(new ImGuiContextMenuEntry()
         {
             Visible = rowId != 0,
-            Label = ServiceLocator.GetService<TextService>()?.Translate("ContextMenu.CopyRowId") ?? "Copy RowId",
+            Label = ServiceProvider.GetService<TextService>()?.Translate("ContextMenu.CopyRowId") ?? "Copy RowId",
             ClickCallback = () => ImGui.SetClipboardText(rowId.ToString())
         });
     }
@@ -22,7 +22,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
         builder.Add(new ImGuiContextMenuEntry()
         {
             Visible = !string.IsNullOrEmpty(name),
-            Label = ServiceLocator.GetService<TextService>()?.Translate("ContextMenu.CopyName") ?? "Copy Name",
+            Label = ServiceProvider.GetService<TextService>()?.Translate("ContextMenu.CopyName") ?? "Copy Name",
             ClickCallback = () => ImGui.SetClipboardText(name)
         });
     }
@@ -32,7 +32,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
         builder.Add(new ImGuiContextMenuEntry()
         {
             Visible = address != 0,
-            Label = ServiceLocator.GetService<TextService>()?.Translate("ContextMenu.CopyAddress") ?? "Copy Address",
+            Label = ServiceProvider.GetService<TextService>()?.Translate("ContextMenu.CopyAddress") ?? "Copy Address",
             ClickCallback = () => ImGui.SetClipboardText(address.ToString("X"))
         });
     }
@@ -42,7 +42,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
         builder.Add(new ImGuiContextMenuEntry()
         {
             Visible = !string.IsNullOrEmpty(text),
-            Label = ServiceLocator.GetService<TextService>()?.Translate("ContextMenu.CopyValueString", text) ?? $"Copy {text}",
+            Label = ServiceProvider.GetService<TextService>()?.Translate("ContextMenu.CopyValueString", text) ?? $"Copy {text}",
             ClickCallback = () => ImGui.SetClipboardText(text)
         });
     }
@@ -75,7 +75,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
                 if (!TryGetAddon<AtkUnitBase>("MiragePrismPrismBox", out var _))
                     return false;
 
-                if (!ServiceLocator.TryGetService<ExcelService>(out var excelService) || !excelService.GetSheet<MirageStoreSetItemLookup>().HasRow(item.ItemId))
+                if (!ServiceProvider.TryGetService<ExcelService>(out var excelService) || !excelService.GetSheet<MirageStoreSetItemLookup>().HasRow(item.ItemId))
                     return false;
 
                 return GetInventoryItem() != null;
@@ -84,7 +84,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
 
         public bool Enabled => true;
         public bool Selected => false;
-        public string Label => ServiceLocator.GetService<TextService>()?.GetAddonText(15635) ?? "View Outfit Glamour-ready Items";
+        public string Label => ServiceProvider.GetService<TextService>()?.GetAddonText(15635) ?? "View Outfit Glamour-ready Items";
         public bool LoseFocusOnClick => false;
         public Action? ClickCallback => OnClick;
         public Action? HoverCallback => null;
@@ -167,7 +167,7 @@ public static unsafe class ImGuiContextMenuBuilderExtensions
 
         public bool Enabled => true;
         public bool Selected => false;
-        public string Label => ServiceLocator.GetService<TextService>()?.GetAddonText(11904) ?? "Restore Item";
+        public string Label => ServiceProvider.GetService<TextService>()?.GetAddonText(11904) ?? "Restore Item";
         public bool LoseFocusOnClick => false;
         public Action? ClickCallback => OnClick;
         public Action? HoverCallback => null;

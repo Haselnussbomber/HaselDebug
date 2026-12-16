@@ -82,7 +82,7 @@ public unsafe partial class FurnitureCatalogTab : DebugTab
 
             using (ImGuiUtilsEx.AlertBox("InfoBox", Color.FromHSV(0.527f, 1, 1), outerSize))
             {
-                if (ServiceLocator.TryGetService<ITextureProvider>(out var textureProvider))
+                if (ServiceProvider.TryGetService<ITextureProvider>(out var textureProvider))
                     textureProvider.DrawIcon(60071, iconSize);
                 else
                     ImGui.Dummy(new Vector2(iconSize));
@@ -140,7 +140,7 @@ public unsafe partial class FurnitureCatalogTab : DebugTab
             ModelKey = row.ModelKey;
             HousingItemCategory = row.HousingItemCategory;
 
-            if (ServiceLocator.GetService<ExcelService>()?.TryFindRow<FurnitureCatalogItemList>(cRow => cRow.Item.RowId == row.Item.RowId, out var catalogItem) == true)
+            if (ServiceProvider.GetService<ExcelService>()?.TryFindRow<FurnitureCatalogItemList>(cRow => cRow.Item.RowId == row.Item.RowId, out var catalogItem) == true)
             {
                 Patch = catalogItem.Patch;
                 FurnitureCatalogCategoryRowId = catalogItem.Category.RowId;
@@ -155,7 +155,7 @@ public unsafe partial class FurnitureCatalogTab : DebugTab
             ModelKey = row.ModelKey;
             HousingItemCategory = row.HousingItemCategory;
 
-            if (ServiceLocator.GetService<ExcelService>()?.TryFindRow<YardCatalogItemList>(cRow => cRow.Item.RowId == row.Item.RowId, out var catalogItem) == true)
+            if (ServiceProvider.GetService<ExcelService>()?.TryFindRow<YardCatalogItemList>(cRow => cRow.Item.RowId == row.Item.RowId, out var catalogItem) == true)
             {
                 Patch = catalogItem.Patch;
                 FurnitureCatalogCategoryRowId = catalogItem.Category.RowId;
