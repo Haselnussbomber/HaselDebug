@@ -6,7 +6,7 @@
 - **Updated:** All ulong fields ending with ContentId now have the name resolved.
 - **Updated:** The ATK node picker no longer ends selection automatically when no hovered nodes are found, which is likely to happen in the chara select screen.
 - **Updated:** The ATK node picker can now be cancelled by pressing ESC.
-- **Updated:** ClientStructs now at [c98ed9a8](https://github.com/aers/FFXIVClientStructs/tree/c98ed9a8) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..c98ed9a8)).
+- **Updated:** ClientStructs now at [f0266570](https://github.com/aers/FFXIVClientStructs/tree/f0266570) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..f0266570)).
 
 ## [1.76.3] (2026-12-10)
 
