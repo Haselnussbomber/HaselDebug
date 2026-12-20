@@ -7,6 +7,7 @@
 - **Updated:** The ATK node picker no longer ends selection automatically when no hovered nodes are found, which is likely to happen in the chara select screen.
 - **Updated:** The ATK node picker can now be cancelled by pressing ESC.
 - **Updated:** ClientStructs now at [f0266570](https://github.com/aers/FFXIVClientStructs/tree/f0266570) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..f0266570)).
+- **Updated:** Lumina.Excel now at [50e31d1](https://github.com/NotAdam/Lumina.Excel/tree/50e31d1) ([compare](https://github.com/NotAdam/Lumina.Excel/compare/a39a756..50e31d1)).
 
 ## [1.76.3] (2026-12-10)
 
