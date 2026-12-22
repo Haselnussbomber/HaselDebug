@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- **Updated:** An attempt for better dynamic array support. Tries to draw a pointer as array when there is a field `fieldName + "Count"` available.
+- **Updated:** An attempt for better dynamic array support. Still requires a lot of special cases, sadly.
 - **Updated:** All ulong fields ending with ContentId now have the name resolved.
 - **Updated:** The ATK node picker no longer ends selection automatically when no hovered nodes are found, which is likely to happen in the chara select screen.
 - **Updated:** The ATK node picker can now be cancelled by pressing ESC.

@@ -429,20 +429,36 @@ public unsafe partial class DebugRenderer
         if (!fieldType.IsPointer)
             return false;
 
-        var countFieldName = fieldInfo.Name + "Count";
+        var countFieldName = string.Empty;
+        FieldInfo? countFieldInfo;
 
-        var countFieldInfo = parentType.GetField(countFieldName, BindingFlags.Public | BindingFlags.Instance);
-
-        if (countFieldInfo == null && fieldInfo.Name.EndsWith('s'))
+        void setCountFieldName(string name)
         {
-            countFieldName = fieldInfo.Name[..^1] + "Count";
+            countFieldName = name;
             countFieldInfo = parentType.GetField(countFieldName, BindingFlags.Public | BindingFlags.Instance);
         }
+
+        setCountFieldName(fieldInfo.Name + "Count");
+
+        if (countFieldInfo == null && fieldInfo.Name.EndsWith('s'))
+            setCountFieldName(fieldInfo.Name[..^1] + "Count");
+
+        if (countFieldInfo == null && fieldInfo.Name.EndsWith("List")) // NodeList -> NodeCount
+            setCountFieldName(fieldInfo.Name[..^4] + "Count");
+
+        if (countFieldInfo == null && fieldInfo.Name == "CategoryItemRendererList") // CategoryItemRendererList -> NumCategoryRenderers
+            setCountFieldName("NumCategoryRenderers");
 
         if (countFieldInfo == null)
             return false;
 
         var countOffset = Marshal.OffsetOf(parentType, countFieldName);
+
+        if (countFieldInfo.FieldType == typeof(sbyte) || countFieldInfo.FieldType == typeof(byte))
+        {
+            length = *(byte*)(address + countOffset);
+            return true;
+        }
 
         if (countFieldInfo.FieldType == typeof(int) || countFieldInfo.FieldType == typeof(uint))
         {
