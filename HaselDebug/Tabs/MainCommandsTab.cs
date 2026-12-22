@@ -41,12 +41,12 @@ public unsafe partial class MainCommandsTab : DebugTab
             ImGui.Text(row.RowId.ToString());
 
             ImGui.TableNextColumn(); // Used
-            if (row.Unknown0 > 0 && row.Unknown0 < mcAggreModule->Usages.Length)
-                ImGui.Text($"{mcAggreModule->Usages[row.Unknown0]}");
+            if (row.McAggreIndex > 0 && row.McAggreIndex < mcAggreModule->Usages.Length)
+                ImGui.Text($"{mcAggreModule->Usages[row.McAggreIndex]}");
 
             ImGui.TableNextColumn(); // Failed
-            if (row.Unknown0 > 0 && row.Unknown0 < mcAggreModule->FailedUsages.Length)
-                ImGui.Text($"{mcAggreModule->FailedUsages[row.Unknown0]}");
+            if (row.McAggreIndex > 0 && row.McAggreIndex < mcAggreModule->FailedUsages.Length)
+                ImGui.Text($"{mcAggreModule->FailedUsages[row.McAggreIndex]}");
 
             ImGui.TableNextColumn(); // Name
             _debugRenderer.DrawIcon((uint)row.Icon);
