@@ -6,8 +6,8 @@
 - **Updated:** All ulong fields ending with ContentId now have the name resolved.
 - **Updated:** The ATK node picker no longer ends selection automatically when no hovered nodes are found, which is likely to happen in the chara select screen.
 - **Updated:** The ATK node picker can now be cancelled by pressing ESC.
-- **Updated:** ClientStructs now at [f0266570](https://github.com/aers/FFXIVClientStructs/tree/f0266570) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..f0266570)).
-- **Updated:** Lumina.Excel now at [50e31d1](https://github.com/NotAdam/Lumina.Excel/tree/50e31d1) ([compare](https://github.com/NotAdam/Lumina.Excel/compare/a39a756..50e31d1)).
+- **Updated:** ClientStructs now at [ec6c3ab2](https://github.com/aers/FFXIVClientStructs/tree/ec6c3ab2) ([compare](https://github.com/aers/FFXIVClientStructs/compare/0db4247b..ec6c3ab2)).
+- **Updated:** Lumina.Excel now at [13f36520](https://github.com/NotAdam/Lumina.Excel/tree/13f36520) ([compare](https://github.com/NotAdam/Lumina.Excel/compare/a39a756..13f36520)).
 
 ## [1.76.3] (2026-12-10)
 

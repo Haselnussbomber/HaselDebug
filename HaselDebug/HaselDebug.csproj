@@ -37,11 +37,11 @@
 
   <!-- NuGet dependencies -->
   <ItemGroup>
-    <PackageReference Include="AutoCtor" Version="4.0.2" PrivateAssets="all" ExcludeAssets="compile;runtime" />
+    <PackageReference Include="AutoCtor" Version="4.1.0" PrivateAssets="all" ExcludeAssets="compile;runtime" />
     <PackageReference Include="Iced" Version="1.22.0" />
-    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.360" PrivateAssets="All" />
-    <PackageReference Include="Roslynator.Analyzers" Version="5.0.1" PrivateAssets="all" />
-    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.382" PrivateAssets="All" />
+    <PackageReference Include="Roslynator.Analyzers" Version="5.1.0" PrivateAssets="all" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="LuminaSupplemental.Excel" Version="7.0.1" />
   </ItemGroup>
 
