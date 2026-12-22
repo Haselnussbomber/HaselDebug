@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.76.4] (2026-12-23)
 
 - **Updated:** An attempt for better dynamic array support. Still requires a lot of special cases, sadly.
 - **Updated:** All ulong fields ending with ContentId now have the name resolved.
@@ -1195,7 +1195,8 @@ Updated CS for 7.05hf1
 
 First release! 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.3...main
+[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.4...main
+[1.76.4]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.3...v1.76.4
 [1.76.3]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.2...v1.76.3
 [1.76.2]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...v1.76.2
 [1.76.1]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.0...v1.76.1
