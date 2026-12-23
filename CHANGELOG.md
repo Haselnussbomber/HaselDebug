@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Added:** Support for private FixedSizeArrays.
+
 ## [1.76.4] (2026-12-23)
 
 - **Updated:** An attempt for better dynamic array support. Still requires a lot of special cases, sadly.

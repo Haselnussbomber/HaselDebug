@@ -110,8 +110,8 @@ public unsafe partial class DebugRenderer
             return;
         }
 
-        // internal FixedSizeArrays
-        if (fieldInfo.IsAssembly
+        // private or internal FixedSizeArrays
+        if ((fieldInfo.IsPrivate || fieldInfo.IsAssembly)
             && Attribute.IsDefined(fieldInfo, typeof(FixedSizeArrayAttribute))
             && Attribute.IsDefined(fieldType, typeof(InlineArrayAttribute))
             && fieldInfo.GetCustomAttribute<FixedSizeArrayAttribute>() is FixedSizeArrayAttribute fixedSizeArrayAttribute
