@@ -4,6 +4,7 @@
 
 - **Added:** Support for private FixedSizeArrays.
 - **Changed:** Addons starting with `_DalamudOverlay` are now sorted to the bottom of the node picker list.
+- **Updated:** ClientStructs now at [99650274](https://github.com/aers/FFXIVClientStructs/tree/99650274) ([compare](https://github.com/aers/FFXIVClientStructs/compare/ec6c3ab2..99650274)).
 
 ## [1.76.4] (2026-12-23)
 
