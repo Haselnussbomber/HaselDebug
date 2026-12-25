@@ -64,8 +64,8 @@ public unsafe partial class AtkNodePicker : IDisposable
 
         allUnitsList.Sort((a, b) =>
         {
-            var aIsOverlay = a.Value->Name.StartsWith("KTK_Overlay"u8);
-            var bIsOverlay = b.Value->Name.StartsWith("KTK_Overlay"u8);
+            var aIsOverlay = a.Value->Name.StartsWith("KTK_Overlay"u8) || a.Value->Name.StartsWith("_DalamudOverlay"u8);
+            var bIsOverlay = b.Value->Name.StartsWith("KTK_Overlay"u8) || b.Value->Name.StartsWith("_DalamudOverlay"u8);
 
             if (aIsOverlay && !bIsOverlay)
                 return 1;

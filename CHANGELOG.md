@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - **Added:** Support for private FixedSizeArrays.
+- **Changed:** Addons starting with `_DalamudOverlay` are now sorted to the bottom of the node picker list.
 
 ## [1.76.4] (2026-12-23)
 
