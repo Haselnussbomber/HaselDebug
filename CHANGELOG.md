@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.76.5] (2026-12-25)
 
 - **Added:** Support for private FixedSizeArrays.
 - **Changed:** Addons starting with `_DalamudOverlay` are now sorted to the bottom of the node picker list.
@@ -1201,7 +1201,8 @@ Updated CS for 7.05hf1
 
 First release! 🥳
 
-[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.4...main
+[unreleased]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.5...main
+[1.76.5]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.4...v1.76.5
 [1.76.4]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.3...v1.76.4
 [1.76.3]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.2...v1.76.3
 [1.76.2]: https://github.com/Haselnussbomber/HaselDebug/compare/v1.76.1...v1.76.2
